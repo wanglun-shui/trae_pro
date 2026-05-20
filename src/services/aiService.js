@@ -1,5 +1,29 @@
 // AI服务 - 为老年人提供智能助手功能
 import { mockResponses } from './mockData'
+import { loadFromStorage, saveToStorage, removeFromStorage, STORAGE_KEYS } from '../utils/storage'
+
+/**
+ * 读取本地聊天记录
+ * @returns {Array<{id: number, text: string, sender: 'user'|'bot'}>}
+ */
+export const getChatHistory = () => {
+  return loadFromStorage(STORAGE_KEYS.AI_CHAT, [])
+}
+
+/**
+ * 保存聊天记录到本地
+ * @param {Array} messages 消息列表
+ */
+export const saveChatHistory = (messages) => {
+  saveToStorage(STORAGE_KEYS.AI_CHAT, messages)
+}
+
+/**
+ * 清空本地聊天记录
+ */
+export const clearChatHistory = () => {
+  removeFromStorage(STORAGE_KEYS.AI_CHAT)
+}
 
 /**
  * 获取AI聊天回复

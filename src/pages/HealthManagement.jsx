@@ -50,13 +50,13 @@ function HealthManagement() {
       
       if (result.success) {
         setIsSignedInToday(true)
-        // 更新签到历史
-        setSignInHistory(prev => [
-          { date: currentDate.format('YYYY-MM-DD'), time: currentDate.format('HH:mm:ss') },
-          ...prev
-        ])
+        // 使用服务层返回并已持久化的签到历史
+        if (result.signInHistory) {
+          setSignInHistory(result.signInHistory)
+        } else if (result.record) {
+          setSignInHistory(prev => [result.record, ...prev])
+        }
         
-        // 显示成功提示
         showToast('签到成功！祝您健康快乐！')
       } else {
         showToast('签到失败，请稍后再试', true)

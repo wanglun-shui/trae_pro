@@ -5,8 +5,25 @@
 }
 
 .ai-chat-header {
-  text-align: center;
   margin-bottom: var(--spacing-xl);
+}
+
+.ai-chat-header-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+  max-width: 100%;
+}
+
+.ai-chat-header-row > div:first-child {
+  flex: 1;
+  text-align: center;
+}
+
+.clear-history-button {
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .ai-chat-title {

@@ -1,11 +1,12 @@
 import React, { useState, useRef, useEffect } from 'react'
 import './AIChat.css'
-import { getAIChatResponse } from '../services/aiService'
+import { getAIChatResponse, getChatHistory, saveChatHistory, clearChatHistory } from '../services/aiService'
 
 function AIChat() {
   const [messages, setMessages] = useState([])
   const [inputMessage, setInputMessage] = useState('')
   const [isTyping, setIsTyping] = useState(false)
+  const [historyLoaded, setHistoryLoaded] = useState(false)
   const chatEndRef = useRef(null)
   
   // 示例的常用问题，方便老年人快速提问
@@ -18,10 +19,35 @@ function AIChat() {
     '如何查询公交路线？'
   ]
   
+  // 加载本地聊天记录
+  useEffect(() => {
+    const saved = getChatHistory()
+    if (saved.length > 0) {
+      setMessages(saved)
+    }
+    setHistoryLoaded(true)
+  }, [])
+
+  // 聊天记录变化时写入本地存储
+  useEffect(() => {
+    if (historyLoaded) {
+      saveChatHistory(messages)
+    }
+  }, [messages, historyLoaded])
+
   // 滚动到聊天底部
   useEffect(() => {
     chatEndRef.current?.scrollIntoView({ behavior: 'smooth' })
   }, [messages])
+
+  // 清空聊天记录
+  const handleClearHistory = () => {
+    if (messages.length === 0) return
+    if (window.confirm('确定要清空所有聊天记录吗？')) {
+      clearChatHistory()
+      setMessages([])
+    }
+  }
   
   // 发送消息
   const sendMessage = async (message) => {
@@ -65,8 +91,22 @@ function AIChat() {
   return (
     <div className="ai-chat-container">
       <div className="ai-chat-header">
-        <h1 className="ai-chat-title">智能助手</h1>
-        <p className="ai-chat-subtitle">有什么可以帮助您的吗？</p>
+        <div className="ai-chat-header-row">
+          <div>
+            <h1 className="ai-chat-title">智能助手</h1>
+            <p className="ai-chat-subtitle">有什么可以帮助您的吗？</p>
+          </div>
+          {messages.length > 0 && (
+            <button
+              type="button"
+              className="clear-history-button secondary-button"
+              onClick={handleClearHistory}
+              disabled={isTyping}
+            >
+              清空记录
+            </button>
+          )}
+        </div>
       </div>
       
       <div className="ai-chat-content">

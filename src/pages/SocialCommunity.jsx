@@ -56,7 +56,11 @@ const SocialCommunity = () => {
         setPosts(prevPosts => 
           prevPosts.map(post => 
             post.id === postId 
-              ? { ...post, isLiked: !isLiked, likes: post.likes + result.likesCount }
+              ? { 
+                  ...post, 
+                  isLiked: !isLiked, 
+                  likes: result.likes ?? Math.max(0, post.likes + result.likesCount) 
+                }
               : post
           )
         );
